@@ -1,0 +1,11 @@
+- [x] Change single showQues state to four separate states: distributorQues, retailerQues, customerQues, othersQues
+- [x] Create four handler functions: openDistributorQuestion, openRetailerQuestion, openCustomerQuestion, openOthersQuestion
+- [x] Update onClick handlers in Distributor section to use openDistributorQuestion
+- [x] Update onClick handlers in Retailer section to use openRetailerQuestion
+- [x] Update onClick handlers in Customer section to use openCustomerQuestion
+- [x] Update onClick handlers in Others section to use openOthersQuestion
+- [x] Update className and display styles in Distributor section to use distributorQues
+- [x] Update className and display styles in Retailer section to use retailerQues
+- [x] Update className and display styles in Customer section to use customerQues
+- [x] Update className and display styles in Others section to use othersQues
+- [x] Remove old showQues state and openQuestion function

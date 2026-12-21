@@ -1,0 +1,132 @@
+/* KVS Docs — 3D & Motion Layer */
+:root {
+  --docs-navy: #2a4879;
+  --docs-cyan: #46dff0;
+  --docs-amber: #ff9933;
+}
+
+body {
+  background: #f2f6fc;
+  overflow-x: clip;
+}
+
+.kvs-docs-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.sidebar-wrap {
+  background: linear-gradient(170deg, #0b1436 0%, #162b5c 60%, #0e1840 100%) !important;
+  border-right: 1px solid rgba(70, 223, 240, 0.24);
+  box-shadow: 16px 0 42px rgba(10, 16, 42, 0.25);
+  z-index: 10;
+}
+
+.sidebar-wrap ul li a {
+  border-radius: 10px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease;
+}
+
+.sidebar-wrap ul li a:hover {
+  transform: translateX(6px);
+  background: rgba(70, 223, 240, 0.14);
+}
+
+.sidebar-wrap ul li.active a {
+  background: linear-gradient(90deg, rgba(70, 223, 240, 0.22), rgba(255, 153, 51, 0.18));
+  border-left: 3px solid var(--docs-cyan);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.header-area {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: linear-gradient(125deg, #0d193f 0%, #2a4879 52%, #1d3975 100%) !important;
+  background-size: 200% 200%;
+  animation: docsHeaderShift 12s ease-in-out infinite alternate;
+  box-shadow: 0 18px 42px rgba(14, 17, 51, 0.22);
+}
+
+@keyframes docsHeaderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.main-container {
+  position: relative;
+  z-index: 2;
+}
+
+.card-wrap {
+  position: relative;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(42, 72, 121, 0.14);
+  box-shadow: 0 18px 42px rgba(14, 17, 51, 0.1);
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  overflow: hidden;
+}
+
+.card-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(70, 223, 240, 0.2),
+    transparent 65%
+  );
+}
+
+.card-wrap:hover::before {
+  opacity: 1;
+}
+
+.card-wrap.kvs-docs-reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(28px) rotateX(8deg);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.card-wrap.kvs-docs-reveal.is-visible {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0deg);
+}
+
+.card-wrap img {
+  border-radius: 12px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.card-wrap img:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 22px 44px rgba(14, 17, 51, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kvs-docs-bg-canvas {
+    display: none !important;
+  }
+  .card-wrap.kvs-docs-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .header-area {
+    animation: none !important;
+  }
+}

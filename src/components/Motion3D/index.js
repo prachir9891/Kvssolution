@@ -1,0 +1,10 @@
+export { MotionProvider, useMotion3D } from "./MotionProvider.jsx";
+export { default as WebGLErrorBoundary, Fallback3DSculpture, canUseWebGL } from "./WebGLErrorBoundary.jsx";
+export { AuroraShaderBackground, PhoneLocker3D, Section3DCanvas } from "./LazyScenes.jsx";
+export { KineticText } from "./KineticText.jsx";
+export { SpotlightCard3D, BorderBeam } from "./SpotlightCard3D.jsx";
+export { ShimmerCTA } from "./ShimmerCTA.jsx";
+export { VelocityParallax, Reveal3D } from "./VelocityParallax.jsx";
+export { CustomCursor3D } from "./CustomCursor3D.jsx";
+export { PortalTransition3D } from "./PortalTransition3D.jsx";
+export { PageBanner3D } from "./PageBanner3D.jsx";

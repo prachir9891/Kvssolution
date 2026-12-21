@@ -1,0 +1,155 @@
+/* Page Wrapper */
+.ourteam-wrapper {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding: 64px 16px;
+  font-family: Arial, sans-serif;
+}
+
+.ourteam-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Heading */
+.ourteam-heading {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.ourteam-heading h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #003366;
+  text-transform: uppercase;
+}
+
+.ourteam-heading .divider {
+  display: block;
+  width: 80px;
+  height: 6px;
+  background: #ff9933;
+  margin: 16px auto;
+  border-radius: 999px;
+}
+
+.ourteam-heading p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #6b7280;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Grid */
+.ourteam-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .ourteam-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ourteam-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Card */
+.team-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #f1f1f1;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Image */
+.team-image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.team-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover img {
+  transform: scale(1.05);
+}
+
+.designation {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #003366;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Content */
+.team-content {
+  padding: 20px;
+}
+
+.team-content h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #003366;
+  margin-bottom: 4px;
+}
+
+.qualification {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff9933;
+  margin-bottom: 2px;
+}
+
+/* Badge */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.badge svg {
+  color: #ff9933;
+}
+
+/* Description */
+.description {
+  font-size: 12px;
+  color: #6b7280;
+  font-style: italic;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
