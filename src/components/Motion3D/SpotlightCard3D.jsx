@@ -1,5 +1,5 @@
-import React, { useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { useMotion3D } from "./MotionProvider.jsx";
 
 export function BorderBeam({ className = "", active = false }) {
@@ -27,6 +27,26 @@ export function SpotlightCard3D({
 }) {
   const cardRef = useRef(null);
   const { reducedMotion, isTouchDevice } = useMotion3D();
+  const inView = useInView(cardRef, { once: true, amount: 0 });
+  const [revealed, setRevealed] = useState(Boolean(reducedMotion || disableReveal));
+
+  useEffect(() => {
+    if (reducedMotion || disableReveal || inView || revealed) {
+      setRevealed(true);
+      return;
+    }
+    const check = () => {
+      const el = cardRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 80) {
+        setRevealed(true);
+      }
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [reducedMotion, disableReveal, inView, revealed]);
 
   const handleMouseMove = (e) => {
     if (reducedMotion || isTouchDevice || !cardRef.current) return;
@@ -58,10 +78,10 @@ export function SpotlightCard3D({
 
   const initialOffset =
     revealDirection === "left"
-      ? { x: -22, y: 14 }
+      ? { x: -18, y: 12 }
       : revealDirection === "right"
-      ? { x: 22, y: 14 }
-      : { y: 20 };
+      ? { x: 18, y: 12 }
+      : { y: 16 };
 
   return (
     <motion.div
@@ -73,13 +93,16 @@ export function SpotlightCard3D({
         "--kvs-spotlight-color": spotlightColor,
       }}
       initial={reducedMotion || disableReveal ? false : { opacity: 0, ...initialOffset }}
-      whileInView={
-        reducedMotion || disableReveal ? undefined : { opacity: 1, x: 0, y: 0 }
+      animate={
+        reducedMotion || disableReveal
+          ? undefined
+          : revealed
+          ? { opacity: 1, x: 0, y: 0 }
+          : { opacity: 0, ...initialOffset }
       }
-      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.36,
-        delay: Math.min(revealDelay, 0.12),
+        duration: 0.34,
+        delay: revealed ? Math.min(revealDelay, 0.1) : 0,
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseMove={handleMouseMove}

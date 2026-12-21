@@ -140,7 +140,7 @@ KVS Solutions follows a simple and secure process to protect devices against EMI
                                             </div>
 
                                             {/* BACK FACE */}
-                                            <div className={`appie-single-service-2 kvs-flip-face kvs-flip-back ${card.itemClass}`}>
+                                            <div className={`appie-single-service-2 kvs-flip-face kvs-flip-back ${card.itemClass}`} aria-hidden="true">
                                                 <BorderBeam active />
                                                 <div className="icon">
                                                     <i className={card.icon} />

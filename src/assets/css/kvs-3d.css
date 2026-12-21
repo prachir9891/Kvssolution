@@ -64,7 +64,6 @@ h3 .kvs-kinetic-text,
   font-size: inherit !important;
   font-weight: inherit !important;
   line-height: inherit !important;
-  opacity: 1 !important;
   padding: 0 !important;
   margin: 0 !important;
   border: 0 !important;
@@ -341,7 +340,7 @@ select:focus-visible,
 
 .kvs-kinetic-mask {
   display: inline-block;
-  overflow: hidden;
+  overflow: visible;
   vertical-align: bottom;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
